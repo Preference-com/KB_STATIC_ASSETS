@@ -101,8 +101,9 @@ def Xform "World" (
         def Xform "Sample" (
             variants = {
                 string material = "active_material"
+                string preview_uv = "millimeter"
             }
-            prepend variantSets = "material"
+            prepend variantSets = ["material", "preview_uv"]
         )
         {
             rel material:binding = </World/Looks/ActiveMaterial>
@@ -149,6 +150,35 @@ def Xform "World" (
                         }
                     }
 
+                }
+            }
+            variantSet "preview_uv" = {
+                "millimeter" {
+                }
+                "source_authored" {
+                    over "VariantSamples"
+                    {
+                        over "Sample"
+                        {
+                            over "SpinPivot"
+                            {
+                                over "SpinSource"
+                                {
+                                    over "Source"
+                                    {
+                                        over "Mat_Ball_n3d"
+                                        {
+                                            over "Mat_Ball_n3d" (
+                                                prepend references = @../meshes/Mat_Ball_source_authored_uv.usdc@
+                                            )
+                                            {
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
